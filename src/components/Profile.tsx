@@ -6,8 +6,8 @@ import { toast } from 'sonner'
 import { Copy, Moon, Sun, ExternalLink, LogOut, Shield, Zap } from 'lucide-react'
 import { glass, spectral, fadeUp, formatAddress } from '../lib/design'
 import { FLOWPAY_ABI, FLOWPAY_ADDRESS, USDC_ADDRESS } from '../lib/flowpay'
-import { Amount } from '@/onchain-money'
-import { buildAddressExplorerUrl } from '@/onchain-facts'
+import { Amount } from '../lib/money'
+import { buildAddressExplorerUrl } from '../lib/money'
 import { arcMainnet } from '../config'
 
 const ARC_CHAIN_ID = arcMainnet.id
@@ -79,13 +79,13 @@ export default function Profile({ darkMode, onToggleDark }: Props) {
                 <p className="mt-0.5 text-xs" style={{ color: 'var(--muted)' }}>Arc Mainnet</p>
               </div>
               <div className="flex items-center gap-1.5">
-                <button onClick={handleCopy} className="rounded-lg p-1.5 hover:bg-black/5">
+                <button onClick={handleCopy} className="rounded-lg p-1.5 hover:bg-[var(--chip-bg)]">
                   <Copy className="size-4" style={{ color: 'var(--muted)' }} />
                 </button>
                 <a
                   href={buildAddressExplorerUrl(ARC_CHAIN_ID, address)}
                   target="_blank" rel="noopener noreferrer"
-                  className="rounded-lg p-1.5 hover:bg-black/5"
+                  className="rounded-lg p-1.5 hover:bg-[var(--chip-bg)]"
                 >
                   <ExternalLink className="size-4" style={{ color: 'var(--muted)' }} />
                 </a>
@@ -131,13 +131,17 @@ export default function Profile({ darkMode, onToggleDark }: Props) {
                 <span className="text-sm font-medium" style={{ color: 'var(--ink)' }}>Dark mode</span>
               </div>
               <button
+                type="button"
+                role="switch"
+                aria-checked={darkMode}
+                aria-label="Dark mode"
                 onClick={onToggleDark}
-                className="relative h-6 w-11 rounded-full transition-colors"
-                style={{ background: darkMode ? 'var(--accent)' : 'rgba(18,45,69,0.15)' }}
+                className="relative h-7 w-12 shrink-0 rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-300"
+                style={{ background: darkMode ? 'var(--accent)' : 'var(--toggle-off)' }}
               >
                 <span
-                  className="absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform"
-                  style={{ transform: darkMode ? 'translateX(20px)' : 'translateX(2px)' }}
+                  className="absolute left-0.5 top-0.5 size-6 rounded-full bg-white shadow-md transition-transform duration-200"
+                  style={{ transform: darkMode ? 'translateX(20px)' : 'translateX(0)' }}
                 />
               </button>
             </div>

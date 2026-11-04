@@ -1,9 +1,9 @@
 /**
  * FlowPay contract ABI and constants
- * Deployed on Arc Mainnet (chain 5042) — also referenced on Arc Testnet for dev
+ * Deployed on Arc Mainnet (chain 5042). Source: contracts/FlowPay.sol
  */
 
-export const FLOWPAY_ADDRESS = '0x2c9d68b37654e097150abd78cdc3e4460ea7bc03' as const
+export const FLOWPAY_ADDRESS = '0x30B2A9e0b1000376A1Fb993ab092eA6D2847eC68' as const
 
 export const FLOWPAY_ABI = [
   // createSchedule(address recipient, uint256 amount, uint8 frequency, uint256 startDate, string calldata label, string calldata category)
@@ -108,6 +108,7 @@ export const FLOWPAY_ABI = [
       { name: 'recipient', type: 'address', indexed: true },
       { name: 'amount', type: 'uint256', indexed: false },
       { name: 'corridorCode', type: 'string', indexed: false },
+      { name: 'memo', type: 'string', indexed: false },
     ],
   },
 ] as const

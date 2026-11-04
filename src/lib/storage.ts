@@ -19,6 +19,7 @@ export interface ScheduleRecord {
   startDate: string
   txHash?: string
   scheduleId?: string
+  owner?: string
   createdAt: number
   status: 'active' | 'cancelled' | 'executed'
 }

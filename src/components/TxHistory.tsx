@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { Clock, ExternalLink, Globe, Calendar, Users } from 'lucide-react'
 import { glass, fadeUp, formatDate, formatTime, formatAddress } from '../lib/design'
 import { loadHistory, type HistoryRecord } from '../lib/storage'
-import { buildTxExplorerUrl } from '@/onchain-facts'
+import { buildTxExplorerUrl } from '../lib/money'
 import { arcMainnet } from '../config'
 
 const ARC_CHAIN_ID = arcMainnet.id
@@ -76,7 +76,7 @@ export default function TxHistory() {
                 <div className="flex items-start gap-3">
                   <div
                     className="flex size-9 shrink-0 items-center justify-center rounded-xl"
-                    style={{ background: 'rgba(18,45,69,0.08)' }}
+                    style={{ background: 'var(--chip-bg)' }}
                   >
                     <Icon className="size-4" style={{ color: 'var(--accent)' }} />
                   </div>

@@ -35,11 +35,12 @@ Users can schedule recurring payments, send cross-border remittances with live F
 
 ## Smart Contract
 
-Deployed on Arc Mainnet:
+The contract source is in `contracts/FlowPay.sol` (design notes in `contracts/FlowPay-design.md`).
 
-- **Address**: [`0x2c9d68b37654e097150abd78cdc3e4460ea7bc03`](https://explorer.arc.io/address/0x2c9d68b37654e097150abd78cdc3e4460ea7bc03)
+- **Arc Testnet (older version)**: [`0x2c9d68b37654e097150abd78cdc3e4460ea7bc03`](https://explorer.testnet.arc.io/address/0x2c9d68b37654e097150abd78cdc3e4460ea7bc03)
+- **Arc Mainnet**: [`0x30B2A9e0b1000376A1Fb993ab092eA6D2847eC68`](https://explorer.arc.io/address/0x30B2A9e0b1000376A1Fb993ab092eA6D2847eC68)
 - **Functions**: `createSchedule`, `executeSchedule`, `cancelSchedule`, `sendRemittance`
-- **Security**: `ReentrancyGuard`, `SafeERC20`
+- **Security**: `ReentrancyGuard`, `SafeERC20`, pausable by a two-step owner, no upgrade path
 
 ---
 

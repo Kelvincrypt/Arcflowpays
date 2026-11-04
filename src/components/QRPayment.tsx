@@ -91,7 +91,7 @@ export default function QRPayment() {
               <p className="text-xs font-medium" style={{ color: 'var(--muted)' }}>Your address</p>
               <p className="mono text-sm font-semibold" style={{ color: 'var(--ink)' }}>{formatAddress(address)}</p>
             </div>
-            <button onClick={handleCopyAddress} className="rounded-lg p-1.5 transition-colors hover:bg-black/5">
+            <button onClick={handleCopyAddress} className="rounded-lg p-1.5 transition-colors hover:bg-[var(--chip-bg)]">
               <Copy className="size-4" style={{ color: 'var(--muted)' }} />
             </button>
           </div>

@@ -19,6 +19,71 @@
   --focus: #85b1ed;
   --success: #1a8047;
   --danger: #ba2b4c;
+
+  /* Surfaces (glass) */
+  --page-gradient: linear-gradient(160deg, #f0f4ff 0%, #fdf9f5 50%, #f5f0fb 100%);
+  --blob-a: rgba(95, 190, 255, 0.18);
+  --blob-b: rgba(175, 143, 244, 0.16);
+  --card-bg: rgba(255, 255, 255, 0.64);
+  --card-border: rgba(255, 255, 255, 0.72);
+  --card-shadow: 0 8px 32px rgba(18, 45, 69, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --inner-bg: rgba(255, 255, 255, 0.46);
+  --inner-border: rgba(255, 255, 255, 0.56);
+  --pill-bg: rgba(255, 255, 255, 0.58);
+  --pill-border: rgba(255, 255, 255, 0.66);
+  --sheet-bg: rgba(255, 255, 255, 0.92);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --nav-border: rgba(255, 255, 255, 0.7);
+  --chip-bg: rgba(18, 45, 69, 0.08);
+  --toggle-off: rgba(18, 45, 69, 0.18);
+  --tab-active: #122d45;
+  --tab-inactive: #8a849c;
+  --badge-bg: rgba(172, 198, 233, 0.6);
+  --badge-fg: #1b3158;
+  --badge-border: rgba(255, 255, 255, 0.5);
+}
+
+/* Dark theme: applied by the app shell via data-theme="dark" */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #f1f4f9;
+  --ink-2: #cbd5e1;
+  --muted: #a3b0c3;
+  --subtle: #8190a6;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.35);
+  --accent: #2f6db3;
+  --accent-hover: #8ec1ff;
+  --focus: #5b8fd0;
+  --success: #4cc38a;
+  --danger: #ff7a90;
+
+  --page-gradient: linear-gradient(160deg, #0d1b2f 0%, #0d1b2f 58%, #122d45 100%);
+  --blob-a: rgba(95, 190, 255, 0.08);
+  --blob-b: rgba(175, 143, 244, 0.08);
+  --card-bg: rgba(22, 42, 68, 0.62);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --inner-bg: rgba(255, 255, 255, 0.06);
+  --inner-border: rgba(255, 255, 255, 0.1);
+  --pill-bg: rgba(255, 255, 255, 0.08);
+  --pill-border: rgba(255, 255, 255, 0.12);
+  --sheet-bg: rgba(15, 30, 50, 0.95);
+  --nav-bg: rgba(13, 27, 47, 0.88);
+  --nav-border: rgba(255, 255, 255, 0.1);
+  --chip-bg: rgba(172, 198, 233, 0.14);
+  --toggle-off: rgba(255, 255, 255, 0.22);
+  --tab-active: #acc6e9;
+  --tab-inactive: rgba(249, 250, 243, 0.45);
+  --badge-bg: rgba(172, 198, 233, 0.14);
+  --badge-fg: #acc6e9;
+  --badge-border: rgba(255, 255, 255, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--subtle);
+  opacity: 0.75;
 }
 
 * {

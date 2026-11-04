@@ -8,10 +8,10 @@ FlowPay is a full-featured USDC payment web app built on Arc Mainnet (chain 5042
 
 ## Deployed Contract
 
-- **Contract**: FlowPay
-- **Address**: `0x2c9d68b37654e097150abd78cdc3e4460ea7bc03`
-- **Network**: Arc Testnet (chain 5042002) — referenced for dev; target chain is Arc Mainnet 5042
-- **Explorer**: https://explorer.arc.io/address/0x2c9d68b37654e097150abd78cdc3e4460ea7bc03
+- **Contract**: FlowPay (source `contracts/FlowPay.sol`, spec `contracts/FlowPay-design.md`)
+- **Arc Mainnet (5042)**: `0x30B2A9e0b1000376A1Fb993ab092eA6D2847eC68`, deployed by the user via Remix. USDC and owner (`0xAAa43A0d49DAf7bF7a98D45b0f4A98deA6Ea861a`) checked onchain; not paused. Bytecode is 62 bytes longer than the sandbox build (likely different Remix compiler settings), explorer source not verified.
+- **Arc Testnet (older version, unused by the app)**: `0x2c9d68b37654e097150abd78cdc3e4460ea7bc03`
+- **Explorer**: https://explorer.arc.io/address/0x30B2A9e0b1000376A1Fb993ab092eA6D2847eC68
 - **Functions**: `createSchedule`, `executeSchedule`, `cancelSchedule`, `sendRemittance`, `scheduleCount`, `getSchedule`
 
 ## Tech Stack

@@ -7,8 +7,8 @@ import { Loader2, CheckCircle, TrendingUp } from 'lucide-react'
 import { glass, spectral, fadeUp } from '../lib/design'
 import { FLOWPAY_ADDRESS, FLOWPAY_ABI, CORRIDORS, USDC_ADDRESS } from '../lib/flowpay'
 import { saveHistory } from '../lib/storage'
-import { parseAmount, Amount } from '@/onchain-money'
-import { buildTxExplorerUrl } from '@/onchain-facts'
+import { parseAmount, Amount } from '../lib/money'
+import { buildTxExplorerUrl } from '../lib/money'
 import { arcMainnet } from '../config'
 
 const ARC_CHAIN_ID = arcMainnet.id
@@ -163,7 +163,7 @@ export default function Remittances() {
           <div className="rounded-2xl p-4" style={glass.inner}>
             <input
               inputMode="decimal"
-              className="display w-full bg-transparent text-4xl font-bold tabular-nums outline-none placeholder:text-slate-300"
+              className="display w-full bg-transparent text-4xl font-bold tabular-nums outline-none placeholder:text-[var(--subtle)]"
               style={{ color: 'var(--ink)' }}
               placeholder="0.00"
               value={amount}

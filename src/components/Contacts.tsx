@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import OverlayPortal from './OverlayPortal'
 import { toast } from 'sonner'
 import { UserPlus, Trash2, Copy, X, Users } from 'lucide-react'
 import { glass, spectral, springs, fadeUp, formatAddress } from '../lib/design'
@@ -99,7 +100,7 @@ export default function Contacts({ onSelectContact }: { onSelectContact?: (addr:
                 )}
                 <button
                   onClick={() => handleCopy(c.address)}
-                  className="rounded-lg p-1.5 transition-colors hover:bg-black/5"
+                  className="rounded-lg p-1.5 transition-colors hover:bg-[var(--chip-bg)]"
                 >
                   <Copy className="size-4" style={{ color: 'var(--muted)' }} />
                 </button>
@@ -116,6 +117,7 @@ export default function Contacts({ onSelectContact }: { onSelectContact?: (addr:
       )}
 
       {/* Add contact sheet */}
+      <OverlayPortal>
       <AnimatePresence>
         {showForm && (
           <motion.div
@@ -170,6 +172,7 @@ export default function Contacts({ onSelectContact }: { onSelectContact?: (addr:
           </motion.div>
         )}
       </AnimatePresence>
+      </OverlayPortal>
     </div>
   )
 }

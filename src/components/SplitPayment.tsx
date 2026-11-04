@@ -7,8 +7,8 @@ import { Plus, Trash2, Users, Loader2, CheckCircle } from 'lucide-react'
 import { glass, fadeUp } from '../lib/design'
 import { USDC_ADDRESS } from '../lib/flowpay'
 import { saveHistory } from '../lib/storage'
-import { parseAmount, Amount } from '@/onchain-money'
-import { buildTxExplorerUrl } from '@/onchain-facts'
+import { parseAmount, Amount } from '../lib/money'
+import { buildTxExplorerUrl } from '../lib/money'
 import { arcMainnet } from '../config'
 
 const ARC_CHAIN_ID = arcMainnet.id
@@ -206,7 +206,7 @@ export default function SplitPayment() {
 
       <button
         onClick={addRecipient}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold transition-all hover:bg-black/5"
+        className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-sm font-semibold transition-all hover:bg-[var(--chip-bg)]"
         style={glass.inner}
       >
         <Plus className="size-4" style={{ color: 'var(--muted)' }} />

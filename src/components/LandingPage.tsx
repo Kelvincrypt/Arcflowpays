@@ -4,6 +4,7 @@ import {
   Zap, Check, X, ChevronRight,
 } from 'lucide-react'
 import PrivyConnectButton from './PrivyConnectButton'
+import StudioBadge from './StudioBadge'
 import { glass, spectral, fadeUp } from '../lib/design'
 
 const features = [
@@ -136,7 +137,7 @@ export default function LandingPage({ onEnter }: Props) {
               Launch app <ArrowRight className="size-4" />
             </button>
             <a
-              href="https://explorer.arc.io/address/0x2c9d68b37654e097150abd78cdc3e4460ea7bc03"
+              href="https://explorer.arc.io/address/0x30B2A9e0b1000376A1Fb993ab092eA6D2847eC68"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-2xl px-8 py-3.5 text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]"
@@ -323,6 +324,7 @@ export default function LandingPage({ onEnter }: Props) {
           </button>
         </motion.div>
       </section>
+      <StudioBadge />
     </div>
   )
 }

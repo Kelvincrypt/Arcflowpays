@@ -12,7 +12,12 @@ import Contacts from './components/Contacts'
 import QRPayment from './components/QRPayment'
 import SplitPayment from './components/SplitPayment'
 import Profile from './components/Profile'
+import StudioBadge from './components/StudioBadge'
+import ErrorBoundary from './components/ErrorBoundary'
+import { OverlayRootContext } from './lib/overlay-context'
 import { springs } from './lib/design'
+
+const THEME_KEY = 'flowpay:theme'
 
 const TABS = [
   { id: 'schedule', label: 'Schedule', Icon: Calendar },
@@ -32,7 +37,20 @@ export default function App() {
   const { isConnected } = useAccount()
   const [landed, setLanded] = useState(false)
   const [activeTab, setActiveTab] = useState<TabId>('schedule')
-  const [darkMode, setDarkMode] = useState(false)
+  const [darkMode, setDarkMode] = useState(() => {
+    try { return localStorage.getItem(THEME_KEY) === 'dark' } catch { return false }
+  })
+
+  // Layer for bottom sheets: outside the animated page so they always sit above the tab bar.
+  const [overlayRoot, setOverlayRoot] = useState<HTMLElement | null>(null)
+
+  const toggleDark = () => {
+    setDarkMode((d) => {
+      const next = !d
+      try { localStorage.setItem(THEME_KEY, next ? 'dark' : 'light') } catch { /* storage unavailable */ }
+      return next
+    })
+  }
 
   // If user hasn't gone past the landing page, show it
   if (!landed) {
@@ -40,13 +58,11 @@ export default function App() {
   }
 
   return (
+    <OverlayRootContext.Provider value={overlayRoot}>
     <div
+      data-theme={darkMode ? 'dark' : 'light'}
       className="relative min-h-dvh overflow-hidden"
-      style={{
-        background: darkMode
-          ? 'linear-gradient(160deg, #0d1b2f 0%, #0d1b2f 58%, #122d45 100%)'
-          : 'linear-gradient(160deg, #f0f4ff 0%, #fdf9f5 50%, #f5f0fb 100%)',
-      }}
+      style={{ background: 'var(--page-gradient)', color: 'var(--ink)' }}
     >
       {/* Ambient blobs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -54,9 +70,7 @@ export default function App() {
           style={{
             position: 'absolute', top: '5%', left: '-5%', width: 340, height: 340,
             borderRadius: '50%',
-            background: darkMode
-              ? 'radial-gradient(circle, rgba(95,190,255,0.08) 0%, transparent 70%)'
-              : 'radial-gradient(circle, rgba(95,190,255,0.18) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, var(--blob-a) 0%, transparent 70%)',
             filter: 'blur(70px)',
           }}
         />
@@ -64,9 +78,7 @@ export default function App() {
           style={{
             position: 'absolute', bottom: '10%', right: '-5%', width: 320, height: 320,
             borderRadius: '50%',
-            background: darkMode
-              ? 'radial-gradient(circle, rgba(175,143,244,0.08) 0%, transparent 70%)'
-              : 'radial-gradient(circle, rgba(175,143,244,0.16) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, var(--blob-b) 0%, transparent 70%)',
             filter: 'blur(65px)',
           }}
         />
@@ -78,19 +90,19 @@ export default function App() {
         style={{
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
-          borderBottom: '1px solid rgba(255,255,255,0.2)',
+          borderBottom: '1px solid var(--nav-border)',
         }}
       >
         <div className="flex items-center gap-2">
           <div
             className="flex size-8 items-center justify-center rounded-lg"
-            style={{ background: darkMode ? 'rgba(172,198,233,0.2)' : 'var(--accent)' }}
+            style={{ background: 'var(--accent)' }}
           >
-            <Zap className="size-4" style={{ color: darkMode ? '#acc6e9' : 'white' }} />
+            <Zap className="size-4 text-white" />
           </div>
           <span
             className="display text-lg font-bold"
-            style={{ color: darkMode ? '#f9faf3' : 'var(--ink)' }}
+            style={{ color: 'var(--ink)' }}
           >
             FlowPay
           </span>
@@ -108,17 +120,20 @@ export default function App() {
             exit={{ opacity: 0, y: -6 }}
             transition={springs.gentle}
           >
-            {activeTab === 'schedule' && <ScheduledTransfers />}
-            {activeTab === 'remit' && <Remittances />}
-            {activeTab === 'history' && <TxHistory />}
-            {activeTab === 'contacts' && <Contacts />}
-            {activeTab === 'qr' && <QRPayment />}
-            {activeTab === 'split' && <SplitPayment />}
-            {activeTab === 'profile' && (
-              <Profile darkMode={darkMode} onToggleDark={() => setDarkMode((d) => !d)} />
-            )}
+            <ErrorBoundary resetKey={activeTab}>
+              {activeTab === 'schedule' && <ScheduledTransfers />}
+              {activeTab === 'remit' && <Remittances />}
+              {activeTab === 'history' && <TxHistory />}
+              {activeTab === 'contacts' && <Contacts />}
+              {activeTab === 'qr' && <QRPayment />}
+              {activeTab === 'split' && <SplitPayment />}
+              {activeTab === 'profile' && (
+                <Profile darkMode={darkMode} onToggleDark={toggleDark} />
+              )}
+            </ErrorBoundary>
           </motion.div>
         </AnimatePresence>
+        <StudioBadge />
       </main>
 
       {/* Bottom tab bar */}
@@ -129,10 +144,10 @@ export default function App() {
         <div
           className="mx-auto mb-3 flex w-full max-w-md items-center justify-around rounded-2xl px-1 py-2"
           style={{
-            background: darkMode ? 'rgba(13,27,47,0.88)' : 'rgba(255,255,255,0.88)',
+            background: 'var(--nav-bg)',
             backdropFilter: 'blur(30px) saturate(200%)',
             WebkitBackdropFilter: 'blur(30px) saturate(200%)',
-            border: darkMode ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(255,255,255,0.7)',
+            border: '1px solid var(--nav-border)',
             boxShadow: '0 -4px 24px rgba(18,45,69,0.1)',
           }}
         >
@@ -149,7 +164,7 @@ export default function App() {
                   <motion.div
                     layoutId="tab-bg"
                     className="absolute inset-0 rounded-xl"
-                    style={{ background: darkMode ? 'rgba(172,198,233,0.15)' : 'rgba(18,45,69,0.08)' }}
+                    style={{ background: 'var(--chip-bg)' }}
                     transition={springs.snappy}
                   />
                 )}
@@ -162,17 +177,11 @@ export default function App() {
                 )}
                 <Icon
                   className="relative size-5"
-                  style={{ color: active
-                    ? darkMode ? '#acc6e9' : 'var(--accent)'
-                    : darkMode ? 'rgba(249,250,243,0.4)' : 'var(--subtle)'
-                  }}
+                  style={{ color: active ? 'var(--tab-active)' : 'var(--tab-inactive)' }}
                 />
                 <span
                   className="relative text-[10px] font-semibold leading-none"
-                  style={{ color: active
-                    ? darkMode ? '#acc6e9' : 'var(--accent)'
-                    : darkMode ? 'rgba(249,250,243,0.4)' : 'var(--subtle)'
-                  }}
+                  style={{ color: active ? 'var(--tab-active)' : 'var(--tab-inactive)' }}
                 >
                   {label}
                 </span>
@@ -187,16 +196,20 @@ export default function App() {
         <div
           className="fixed bottom-24 left-1/2 z-40 -translate-x-1/2 rounded-2xl px-5 py-3 text-center text-sm font-medium shadow-lg"
           style={{
-            background: 'rgba(255,255,255,0.9)',
+            background: 'var(--nav-bg)',
             backdropFilter: 'blur(20px)',
             WebkitBackdropFilter: 'blur(20px)',
-            border: '1px solid rgba(255,255,255,0.7)',
+            border: '1px solid var(--nav-border)',
             color: 'var(--muted)',
           }}
         >
           Connect your wallet to transact
         </div>
       )}
+
+      {/* Bottom sheets render here, above the tab bar */}
+      <div ref={setOverlayRoot} className="relative z-50" />
     </div>
+    </OverlayRootContext.Provider>
   )
 }

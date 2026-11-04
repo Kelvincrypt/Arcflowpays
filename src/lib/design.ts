@@ -1,28 +1,29 @@
 /**
- * Shared design tokens and helpers for FlowPay
+ * Shared design tokens and helpers for FlowPay.
+ * Surfaces read CSS variables from src/index.css so they follow the light/dark theme.
  */
 import type React from 'react'
 
 export const glass = {
   card: {
-    background: 'rgba(255,255,255,0.64)',
+    background: 'var(--card-bg)',
     backdropFilter: 'blur(24px) saturate(180%)',
     WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-    border: '1px solid rgba(255,255,255,0.72)',
-    boxShadow: '0 8px 32px rgba(18,45,69,0.08), inset 0 1px 0 rgba(255,255,255,0.55)',
+    border: '1px solid var(--card-border)',
+    boxShadow: 'var(--card-shadow)',
   } as React.CSSProperties,
   inner: {
-    background: 'rgba(255,255,255,0.46)',
-    border: '1px solid rgba(255,255,255,0.56)',
+    background: 'var(--inner-bg)',
+    border: '1px solid var(--inner-border)',
   } as React.CSSProperties,
   pill: {
-    background: 'rgba(255,255,255,0.58)',
+    background: 'var(--pill-bg)',
     backdropFilter: 'blur(12px)',
     WebkitBackdropFilter: 'blur(12px)',
-    border: '1px solid rgba(255,255,255,0.66)',
+    border: '1px solid var(--pill-border)',
   } as React.CSSProperties,
   sheet: {
-    background: 'rgba(255,255,255,0.92)',
+    background: 'var(--sheet-bg)',
     backdropFilter: 'blur(40px) saturate(200%)',
     WebkitBackdropFilter: 'blur(40px) saturate(200%)',
   } as React.CSSProperties,
