@@ -4,17 +4,65 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content="Arc Studio by Circle — https://studio.arc.io" />
-    <title>FlowPay — USDC Payments on Arc</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Arcflowpays — USDC Payments on Arc</title>
     <meta name="description" content="Schedule transfers, send remittances, split payments, and manage USDC on Arc." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <script type="module" crossorigin src="/assets/index-CETi9RS6.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CmVYwFxO.css">
+    <script type="module" crossorigin src="/assets/index-CxZfsTQz.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ClCvFWu_.css">
   </head>
   <body>
     <!-- Built with Arc Studio — https://studio.arc.io -->
-    <div id="root"></div>
+    <div id="root">
+      <!-- Instant loading screen: shown until the app code finishes loading, then replaced by React -->
+      <div id="splash" style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(160deg,#e9f5ee 0%,#fdf9f5 52%,#eef3fb 100%);font-family:'DM Sans',system-ui,sans-serif;color:#122d45;text-align:center;padding:24px">
+        <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true">
+          <rect width="100" height="100" rx="26" fill="#336F59"/>
+          <path d="M25 63 C 28 38, 66 30, 77 57" fill="none" stroke="#FFF" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="25" cy="64" r="8.5" fill="#A9DCC4"/>
+          <path d="M66 56 L77 67 L88 56" fill="none" stroke="#A9DCC4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">Arc<span style="color:#2f8a65">flow</span>pays</div>
+        <div style="width:28px;height:28px;border-radius:50%;border:3px solid rgba(51,111,89,0.2);border-top-color:#336F59;animation:splash-spin 0.9s linear infinite"></div>
+        <div id="splash-slow" style="display:none;font-size:14px;color:#6b6580;max-width:280px">
+          Still loading. This can take a moment on a slow connection.
+          <br /><a href="" style="color:#2a5d4a;font-weight:600">Reload</a>
+        </div>
+        <div id="splash-error" style="display:none;font-size:13px;color:#ba2b4c;max-width:320px;word-break:break-word"></div>
+        <noscript>Arcflowpays needs JavaScript to run. Please enable it and reload.</noscript>
+      </div>
+    </div>
+    <style>@keyframes splash-spin{to{transform:rotate(360deg)}}</style>
+    <script>
+      // Pre-mount safety net: if the app crashes while starting, say so instead of leaving a blank page.
+      (function () {
+        function fail(msg) {
+          var splash = document.getElementById('splash');
+          if (!splash) return; // React already took over; the in-app error screen handles it
+          var box = document.getElementById('splash-error');
+          var slow = document.getElementById('splash-slow');
+          if (box) { box.style.display = 'block'; box.textContent = 'The app could not start: ' + String(msg).slice(0, 200); }
+          if (slow) slow.style.display = 'block';
+        }
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (t && t.tagName) {
+            if (t.tagName === 'SCRIPT') fail('could not load ' + String(t.src || '').split('/').pop());
+            return; // ignore fonts and other optional resources
+          }
+          fail(e.message || 'unknown error');
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          fail((e.reason && e.reason.message) || e.reason || 'unknown error');
+        });
+        setTimeout(function () {
+          var slow = document.getElementById('splash-slow');
+          if (slow && document.getElementById('splash')) slow.style.display = 'block';
+        }, 8000);
+      })();
+    </script>
   </body>
 </html>
 

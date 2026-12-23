@@ -1,0 +1,1 @@
+import{de as e}from"./index-CxZfsTQz.js";import{F as s}from"./WalletIcon-CB9dn6er.js";const h=({icon:t,name:o})=>typeof t=="string"?e.jsx("img",{alt:`${o||"wallet"} logo`,src:t,style:{height:24,width:24,borderRadius:4}}):t===void 0?e.jsx(s,{style:{height:24,width:24}}):t?e.jsx(t,{style:{height:24,width:24}}):null;export{h as i};

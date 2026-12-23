@@ -29,7 +29,7 @@ export const glass = {
   } as React.CSSProperties,
 }
 
-export const spectral = 'linear-gradient(90deg, #5fbeff, #af8ff4, #f05c6b, #ffcd83, #7ef1b3)'
+export const spectral = 'linear-gradient(90deg, #336F59, #4aa883, #A9DCC4)'
 
 export const springs = {
   snappy: { type: 'spring', stiffness: 420, damping: 32 } as const,

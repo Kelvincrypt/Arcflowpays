@@ -103,7 +103,7 @@ export default function QRPayment() {
             </label>
             <input
               inputMode="decimal"
-              className="display w-full rounded-xl px-4 py-3 text-2xl font-bold tabular-nums outline-none focus:ring-2 focus:ring-blue-200"
+              className="display w-full rounded-xl px-4 py-3 text-2xl font-bold tabular-nums outline-none focus:ring-2 focus:ring-emerald-200"
               style={glass.inner}
               placeholder="0.00"
               value={amount}
@@ -120,7 +120,7 @@ export default function QRPayment() {
               Label (optional)
             </label>
             <input
-              className="w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-200"
+              className="w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-200"
               style={glass.inner}
               placeholder="e.g. Coffee"
               value={label} onChange={(e) => setLabel(e.target.value)}

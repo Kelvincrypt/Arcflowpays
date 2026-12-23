@@ -144,7 +144,7 @@ export default function Contacts({ onSelectContact }: { onSelectContact?: (addr:
                   <div>
                     <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Nickname</label>
                     <input
-                      className="w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-200"
+                      className="w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-200"
                       style={glass.inner}
                       placeholder="e.g. Mom"
                       value={nickname} onChange={(e) => setNickname(e.target.value)}
@@ -153,7 +153,7 @@ export default function Contacts({ onSelectContact }: { onSelectContact?: (addr:
                   <div>
                     <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--muted)' }}>Wallet address</label>
                     <input
-                      className="mono w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-200"
+                      className="mono w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-200"
                       style={glass.inner}
                       placeholder="0x..."
                       value={address} onChange={(e) => setAddress(e.target.value)}

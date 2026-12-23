@@ -14,16 +14,17 @@
   --subtle: #8a849c;
   --border: rgba(18, 45, 69, 0.12);
   --border-strong: rgba(25, 53, 77, 0.50);
-  --accent: #122d45;
-  --accent-hover: #1061a6;
-  --focus: #85b1ed;
+  --accent: #336F59;
+  --accent-hover: #2a5d4a;
+  --focus: #7fc1a5;
   --success: #1a8047;
+  --brand-green: #2f8a65;
   --danger: #ba2b4c;
 
   /* Surfaces (glass) */
-  --page-gradient: linear-gradient(160deg, #f0f4ff 0%, #fdf9f5 50%, #f5f0fb 100%);
-  --blob-a: rgba(95, 190, 255, 0.18);
-  --blob-b: rgba(175, 143, 244, 0.16);
+  --page-gradient: linear-gradient(160deg, #eaf5ef 0%, #fdf9f5 52%, #eef3fb 100%);
+  --blob-a: rgba(74, 168, 131, 0.20);
+  --blob-b: rgba(169, 220, 196, 0.34);
   --card-bg: rgba(255, 255, 255, 0.64);
   --card-border: rgba(255, 255, 255, 0.72);
   --card-shadow: 0 8px 32px rgba(18, 45, 69, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.55);
@@ -34,9 +35,9 @@
   --sheet-bg: rgba(255, 255, 255, 0.92);
   --nav-bg: rgba(255, 255, 255, 0.88);
   --nav-border: rgba(255, 255, 255, 0.7);
-  --chip-bg: rgba(18, 45, 69, 0.08);
+  --chip-bg: rgba(51, 111, 89, 0.10);
   --toggle-off: rgba(18, 45, 69, 0.18);
-  --tab-active: #122d45;
+  --tab-active: #336F59;
   --tab-inactive: #8a849c;
   --badge-bg: rgba(172, 198, 233, 0.6);
   --badge-fg: #1b3158;
@@ -52,15 +53,16 @@
   --subtle: #8190a6;
   --border: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.35);
-  --accent: #2f6db3;
-  --accent-hover: #8ec1ff;
-  --focus: #5b8fd0;
+  --accent: #2f7a5f;
+  --accent-hover: #8fd9b8;
+  --focus: #4aa883;
   --success: #4cc38a;
+  --brand-green: #4aa883;
   --danger: #ff7a90;
 
-  --page-gradient: linear-gradient(160deg, #0d1b2f 0%, #0d1b2f 58%, #122d45 100%);
-  --blob-a: rgba(95, 190, 255, 0.08);
-  --blob-b: rgba(175, 143, 244, 0.08);
+  --page-gradient: linear-gradient(160deg, #0d1b2f 0%, #0d1b2f 55%, #11302b 100%);
+  --blob-a: rgba(74, 168, 131, 0.12);
+  --blob-b: rgba(169, 220, 196, 0.07);
   --card-bg: rgba(22, 42, 68, 0.62);
   --card-border: rgba(255, 255, 255, 0.1);
   --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -71,9 +73,9 @@
   --sheet-bg: rgba(15, 30, 50, 0.95);
   --nav-bg: rgba(13, 27, 47, 0.88);
   --nav-border: rgba(255, 255, 255, 0.1);
-  --chip-bg: rgba(172, 198, 233, 0.14);
+  --chip-bg: rgba(169, 220, 196, 0.13);
   --toggle-off: rgba(255, 255, 255, 0.22);
-  --tab-active: #acc6e9;
+  --tab-active: #A9DCC4;
   --tab-inactive: rgba(249, 250, 243, 0.45);
   --badge-bg: rgba(172, 198, 233, 0.14);
   --badge-fg: #acc6e9;

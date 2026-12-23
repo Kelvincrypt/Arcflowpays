@@ -367,7 +367,7 @@ export default function ScheduledTransfers() {
     : createTx.phase === 'confirming' ? 'Creating on Arc...'
     : 'Create schedule'
 
-  const inputClass = 'w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-200'
+  const inputClass = 'w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-200'
 
   return (
     <div className="space-y-4">

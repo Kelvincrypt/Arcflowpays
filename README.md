@@ -2,7 +2,7 @@
 
 > USDC-powered payments on Arc Mainnet — schedule transfers, send remittances, split bills, and receive via QR code.
 
-[![Live App](https://img.shields.io/badge/Live%20App-Vercel-black?style=flat-square&logo=vercel)](https://arc-studio-f406da7a055a4552a392dfec.vercel.app)
+[![Live App](https://img.shields.io/badge/Live%20App-Vercel-black?style=flat-square&logo=vercel)](https://arcflowpays.vercel.app)
 [![Chain](https://img.shields.io/badge/Chain-Arc%20Mainnet%205042-blue?style=flat-square)](https://explorer.arc.io)
 [![Token](https://img.shields.io/badge/Token-USDC-2775CA?style=flat-square)](https://www.circle.com/usdc)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](#)

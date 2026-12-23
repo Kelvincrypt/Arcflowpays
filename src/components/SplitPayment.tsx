@@ -182,7 +182,7 @@ export default function SplitPayment() {
             </div>
             <div className="space-y-2">
               <input
-                className="mono w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-200"
+                className="mono w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-200"
                 style={glass.inner}
                 placeholder="0x address"
                 value={r.address}
@@ -190,7 +190,7 @@ export default function SplitPayment() {
               />
               <input
                 inputMode="decimal"
-                className="w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-200"
+                className="w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-200"
                 style={glass.inner}
                 placeholder="Amount USDC"
                 value={r.amount}

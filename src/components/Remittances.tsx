@@ -148,7 +148,7 @@ export default function Remittances() {
             Recipient address
           </label>
           <input
-            className="mono w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-200"
+            className="mono w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-200"
             style={glass.inner}
             placeholder="0x..."
             value={recipient} onChange={(e) => setRecipient(e.target.value)}
@@ -212,7 +212,7 @@ export default function Remittances() {
             Memo (optional)
           </label>
           <input
-            className="w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-blue-200"
+            className="w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-200"
             style={glass.inner}
             placeholder="e.g. School fees Q1"
             value={memo} onChange={(e) => setMemo(e.target.value)}

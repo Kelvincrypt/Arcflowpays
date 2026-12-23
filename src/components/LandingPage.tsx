@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion'
 import {
   ArrowRight, Calendar, Globe, Clock, Users, QrCode, Wallet, Shield,
-  Zap, Check, X, ChevronRight,
+  Check, X, ChevronRight,
 } from 'lucide-react'
 import PrivyConnectButton from './PrivyConnectButton'
 import StudioBadge from './StudioBadge'
+import SocialLinks, { FOUNDER_X_URL, XIcon } from './SocialLinks'
+import BrandLogo from './BrandLogo'
 import { glass, spectral, fadeUp } from '../lib/design'
 
 const features = [
@@ -63,7 +65,7 @@ export default function LandingPage({ onEnter }: Props) {
   return (
     <div
       className="min-h-dvh overflow-x-hidden"
-      style={{ background: 'linear-gradient(160deg, #eef4ff 0%, #fdf9f5 50%, #f0ebff 100%)' }}
+      style={{ background: 'linear-gradient(160deg, #e9f5ee 0%, #fdf9f5 52%, #eef3fb 100%)' }}
     >
       {/* Blobs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
@@ -71,7 +73,7 @@ export default function LandingPage({ onEnter }: Props) {
           style={{
             position: 'absolute', top: '5%', left: '-5%', width: 400, height: 400,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(95,190,255,0.18) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(74,168,131,0.20) 0%, transparent 70%)',
             filter: 'blur(70px)',
           }}
         />
@@ -79,7 +81,7 @@ export default function LandingPage({ onEnter }: Props) {
           style={{
             position: 'absolute', bottom: '10%', right: '-5%', width: 360, height: 360,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(175,143,244,0.16) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(169,220,196,0.34) 0%, transparent 70%)',
             filter: 'blur(65px)',
           }}
         />
@@ -87,13 +89,13 @@ export default function LandingPage({ onEnter }: Props) {
 
       {/* Nav */}
       <nav className="relative z-10 mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-9 items-center justify-center rounded-xl" style={{ background: 'var(--accent)' }}>
-            <Zap className="size-4 text-white" />
+        <BrandLogo />
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:block">
+            <SocialLinks />
           </div>
-          <span className="display text-xl font-bold" style={{ color: 'var(--ink)' }}>FlowPay</span>
+          <PrivyConnectButton />
         </div>
-        <PrivyConnectButton />
       </nav>
 
       {/* Hero */}
@@ -108,24 +110,24 @@ export default function LandingPage({ onEnter }: Props) {
           </div>
 
           <h1
-            className="display mb-5 text-5xl font-bold leading-tight md:text-6xl"
+            className="display mb-5 text-balance text-4xl font-bold leading-tight sm:text-5xl md:text-6xl"
             style={{ color: 'var(--ink)', letterSpacing: '-0.03em' }}
           >
-            USDC payments,
+            Seamless payments.
             <br />
             <span
               className="bg-clip-text text-transparent"
-              style={{ backgroundImage: 'linear-gradient(135deg, #1061a6, #af8ff4)' }}
+              style={{ backgroundImage: 'linear-gradient(135deg, #2f8a65, #6cc3a1)' }}
             >
-              finally frictionless.
+              Perfectly timed.
             </span>
           </h1>
           <p
-            className="mx-auto mb-10 max-w-lg text-lg leading-relaxed"
+            className="mx-auto mb-10 max-w-xl text-pretty text-lg leading-relaxed"
             style={{ color: 'var(--muted)' }}
           >
-            Schedule recurring transfers, send cross-border remittances, split bills, and
-            more — all powered by a smart contract on Arc where USDC is the gas token.
+            Arcflowpays is effortless USDC payments on Arc. Schedule transfers, move money
+            across borders, and split bills seamlessly. All on your terms.
           </p>
 
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -297,11 +299,49 @@ export default function LandingPage({ onEnter }: Props) {
         </motion.div>
       </section>
 
+      {/* Founder */}
+      <section className="relative z-10 mx-auto max-w-3xl px-6 pb-20">
+        <motion.div
+          className="flex flex-col items-center gap-5 rounded-3xl p-8 text-center sm:flex-row sm:text-left"
+          style={glass.card}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <div
+            className="display flex size-16 shrink-0 items-center justify-center rounded-full text-2xl font-bold text-white"
+            style={{ background: '#336F59' }}
+            aria-hidden="true"
+          >
+            K
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="text-[11px] font-semibold uppercase tracking-widest" style={{ color: 'var(--muted)' }}>
+              Founder
+            </div>
+            <div className="display text-2xl font-bold" style={{ color: 'var(--ink)' }}>Kelvin</div>
+            <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
+              Building Arcflowpays: payments that flow, on Arc.
+            </p>
+          </div>
+          <a
+            href={FOUNDER_X_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 rounded-2xl px-5 text-sm font-semibold transition-all hover:scale-[1.02] active:scale-[0.98]"
+            style={glass.pill}
+          >
+            <XIcon />
+            <span style={{ color: 'var(--ink)' }}>@kelvinethh</span>
+          </a>
+        </motion.div>
+      </section>
+
       {/* CTA */}
       <section className="relative z-10 mx-auto max-w-5xl px-6 pb-20 text-center">
         <motion.div
           className="rounded-3xl p-10"
-          style={{ ...glass.card, backgroundImage: 'linear-gradient(135deg, rgba(95,190,255,0.08), rgba(175,143,244,0.08))' }}
+          style={{ ...glass.card, backgroundImage: 'linear-gradient(135deg, rgba(74,168,131,0.10), rgba(169,220,196,0.16))' }}
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -309,10 +349,10 @@ export default function LandingPage({ onEnter }: Props) {
           <div className="mb-2 flex justify-center">
             <Shield className="size-8" style={{ color: 'var(--accent)' }} />
           </div>
-          <h2 className="display mb-3 text-3xl font-bold" style={{ color: 'var(--ink)' }}>
+          <h2 className="display mb-3 text-balance text-3xl font-bold" style={{ color: 'var(--ink)' }}>
             Ready to flow?
           </h2>
-          <p className="mb-7 text-sm" style={{ color: 'var(--muted)' }}>
+          <p className="mx-auto mb-7 max-w-sm text-pretty text-sm" style={{ color: 'var(--muted)' }}>
             Connect your wallet and start sending USDC in seconds.
           </p>
           <button
@@ -324,6 +364,25 @@ export default function LandingPage({ onEnter }: Props) {
           </button>
         </motion.div>
       </section>
+
+      {/* Footer */}
+      <footer className="relative z-10 mx-auto max-w-5xl px-6 pb-4">
+        <div
+          className="flex flex-col items-center gap-4 border-t pt-8 sm:flex-row sm:justify-between"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <div className="flex flex-col items-center gap-2 sm:items-start">
+            <BrandLogo markClass="size-8" textClass="text-lg" tagline />
+            <p className="text-xs" style={{ color: 'var(--muted)' }}>
+              Founded by{' '}
+              <a href={FOUNDER_X_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline-offset-2 hover:underline" style={{ color: 'var(--ink)' }}>
+                Kelvin
+              </a>
+            </p>
+          </div>
+          <SocialLinks />
+        </div>
+      </footer>
       <StudioBadge />
     </div>
   )

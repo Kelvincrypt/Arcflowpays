@@ -136,7 +136,7 @@ export default function Profile({ darkMode, onToggleDark }: Props) {
                 aria-checked={darkMode}
                 aria-label="Dark mode"
                 onClick={onToggleDark}
-                className="relative h-7 w-12 shrink-0 rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-300"
+                className="relative h-7 w-12 shrink-0 rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-emerald-300"
                 style={{ background: darkMode ? 'var(--accent)' : 'var(--toggle-off)' }}
               >
                 <span

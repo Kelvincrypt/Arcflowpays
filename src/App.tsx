@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Calendar, Globe, Clock, Users, QrCode, BookUser, UserCircle, Zap } from 'lucide-react'
+import { Calendar, Globe, Clock, Users, QrCode, BookUser, UserCircle } from 'lucide-react'
 import { useAccount } from 'wagmi'
 import PrivyConnectButton from './components/PrivyConnectButton'
 
@@ -13,6 +13,7 @@ import QRPayment from './components/QRPayment'
 import SplitPayment from './components/SplitPayment'
 import Profile from './components/Profile'
 import StudioBadge from './components/StudioBadge'
+import BrandLogo from './components/BrandLogo'
 import ErrorBoundary from './components/ErrorBoundary'
 import { OverlayRootContext } from './lib/overlay-context'
 import { springs } from './lib/design'
@@ -31,7 +32,7 @@ const TABS = [
 
 type TabId = typeof TABS[number]['id']
 
-const spectral = 'linear-gradient(90deg, #5fbeff, #af8ff4, #f05c6b, #ffcd83, #7ef1b3)'
+const spectral = 'linear-gradient(90deg, #336F59, #4aa883, #A9DCC4)'
 
 export default function App() {
   const { isConnected } = useAccount()
@@ -93,20 +94,7 @@ export default function App() {
           borderBottom: '1px solid var(--nav-border)',
         }}
       >
-        <div className="flex items-center gap-2">
-          <div
-            className="flex size-8 items-center justify-center rounded-lg"
-            style={{ background: 'var(--accent)' }}
-          >
-            <Zap className="size-4 text-white" />
-          </div>
-          <span
-            className="display text-lg font-bold"
-            style={{ color: 'var(--ink)' }}
-          >
-            FlowPay
-          </span>
-        </div>
+        <BrandLogo markClass="size-8" textClass="text-lg" />
         <PrivyConnectButton />
       </header>
 
